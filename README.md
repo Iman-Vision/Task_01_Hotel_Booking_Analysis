@@ -8,6 +8,13 @@ plus an optional interactive **Streamlit** dashboard.
 
 ---
 
+## Links
+
+- **GitHub Repository:** <https://github.com/Iman-Vision/Task_01_Hotel_Booking_Analysis>
+- **Live Dashboard (Streamlit Cloud):** <https://task01-hotel-booking-analysis.streamlit.app> *(available after deployment)*
+
+---
+
 ## Project Objective
 
 Perform a complete data-analysis workflow — load, understand, clean, analyse, visualize and
