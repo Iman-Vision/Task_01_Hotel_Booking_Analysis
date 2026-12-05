@@ -114,10 +114,6 @@ st.markdown(
         font-size: 1.3rem; color: #F3EBDD; letter-spacing: .3px; line-height: 1.2;
       }
       .section-head .s { color: #B7A488; font-size: .82rem; margin-top: 3px; }
-      .section-head .r {
-        height: 2px; width: 62px; margin-top: 9px;
-        background: linear-gradient(90deg, #E3CD9A, rgba(227,205,154,0));
-      }
 
       /* Group wrapper so each analytic block reads as one unit */
       .group-cap {
@@ -128,7 +124,6 @@ st.markdown(
         font-size: .7rem; letter-spacing: 1.6px; text-transform: uppercase;
         color: #D9C08A; font-weight: 600;
       }
-      .group-cap .ln { flex: 1; height: 1px; background: rgba(227,205,154,.20); }
 
       .stTabs [data-baseweb="tab-list"] { gap: 8px; border-bottom: 1px solid rgba(227,205,154,.20); }
       .stTabs [data-baseweb="tab"] {
@@ -257,6 +252,79 @@ st.markdown(
       section[data-testid="stSidebar"] span[data-baseweb="tag"] span { color: #F3EBDD !important; }
       section[data-testid="stSidebar"] span[data-baseweb="tag"] svg { fill: #C9B79A !important; }
       section[data-testid="stSidebar"] div[data-baseweb="popover"] li { color: #F3EBDD !important; }
+
+      /* ---- Sidebar slider (month range) ---- */
+      section[data-testid="stSidebar"] div[data-baseweb="slider"] > div {
+        height: 5px !important;
+        background: rgba(227,205,154,.18) !important;
+        border-radius: 999px !important;
+      }
+      section[data-testid="stSidebar"] div[data-baseweb="slider"] [role="slider"] {
+        background: #E3CD9A !important;
+        border: 2px solid #F3EBDD !important;
+        box-shadow: 0 0 0 3px rgba(227,205,154,.28) !important;
+      }
+      section[data-testid="stSidebar"] div[data-baseweb="slider"] [data-testid="stThumbValue"],
+      section[data-testid="stSidebar"] div[data-baseweb="slider"] div[data-testid="stTickBar"] div,
+      section[data-testid="stSidebar"] div[data-baseweb="slider"] span {
+        color: #E4D0A6 !important;
+      }
+      section[data-testid="stSidebar"] div[data-baseweb="slider"] [role="slider"] span {
+        color: #2A1E18 !important;
+      }
+
+      /* ---- Global widget theming (prevents default blue on Streamlit Cloud) ---- */
+      /* Buttons */
+      .stButton button, .stDownloadButton button, .stFormSubmitButton button {
+        background: linear-gradient(160deg, #4A362A 0%, #34251C 100%) !important;
+        color: #F3EBDD !important;
+        border: 1px solid rgba(227,205,154,.30) !important;
+        border-radius: 10px !important;
+        transition: all .18s ease;
+      }
+      .stButton button:hover, .stDownloadButton button:hover, .stFormSubmitButton button:hover {
+        border-color: rgba(227,205,154,.55) !important;
+        color: #F3EBDD !important;
+      }
+      /* Checkbox */
+      div[data-baseweb="checkbox"] div {
+        background-color: transparent !important;
+      }
+      div[data-baseweb="checkbox"] [data-baseweb="checkbox-box"] {
+        border-color: rgba(227,205,154,.45) !important;
+        background: transparent !important;
+      }
+      div[data-baseweb="checkbox"][aria-checked="true"] [data-baseweb="checkbox-box"] {
+        background: #E3CD9A !important;
+        border-color: #E3CD9A !important;
+      }
+      div[data-baseweb="checkbox"][aria-checked="true"] [data-baseweb="checkbox-box"]::after {
+        border-color: #2A1E18 !important;
+      }
+      /* Expander */
+      .streamlit-expanderHeader {
+        background: linear-gradient(160deg, #3A2A20 0%, #291D17 100%) !important;
+        border: 1px solid rgba(227,205,154,.20) !important;
+        border-radius: 10px !important;
+        color: #F3EBDD !important;
+      }
+      /* Sidebar collapse toggle (hamburger) */
+      button[kind="header"] {
+        background: rgba(227,205,154,.10) !important;
+        border: 1px solid rgba(227,205,154,.25) !important;
+        border-radius: 10px !important;
+        color: #E3CD9A !important;
+      }
+      button[kind="header"]:hover {
+        background: rgba(227,205,154,.20) !important;
+      }
+      /* Dataframe / table */
+      .stDataFrame { border-radius: 10px; }
+      /* Scrollbars */
+      ::-webkit-scrollbar { width: 9px; height: 9px; }
+      ::-webkit-scrollbar-track { background: #1E1510; }
+      ::-webkit-scrollbar-thumb { background: rgba(227,205,154,.25); border-radius: 6px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(227,205,154,.40); }
     </style>
     """,
     unsafe_allow_html=True,
@@ -283,18 +351,18 @@ plt.rcParams.update({
 
 
 def section(title: str, subtitle: str = "") -> None:
-    """Render a page-level section header (serif title + gold rule)."""
+    """Render a page-level section header (serif title)."""
     sub = f'<div class="s">{subtitle}</div>' if subtitle else ""
     st.markdown(
-        f'<div class="section-head"><div class="t">{title}</div>{sub}<div class="r"></div></div>',
+        f'<div class="section-head"><div class="t">{title}</div>{sub}</div>',
         unsafe_allow_html=True,
     )
 
 
 def group(label: str) -> None:
-    """Render a small uppercase divider label above a group of charts."""
+    """Render a small uppercase label above a group of charts."""
     st.markdown(
-        f'<div class="group-cap"><span class="lbl">{label}</span><span class="ln"></span></div>',
+        f'<div class="group-cap"><span class="lbl">{label}</span></div>',
         unsafe_allow_html=True,
     )
 
