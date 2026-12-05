@@ -15,77 +15,288 @@ import streamlit as st
 # Page configuration & theme
 # --------------------------------------------------------------------------- #
 st.set_page_config(
-    page_title="Hotel Booking Demand Dashboard",
-    page_icon="🏨",
+    page_title="Hotel Booking Demand · Analytics",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# Hospitality palette: deep teal / sand-gold / terracotta on a navy canvas
-NAVY, TEAL, DEEP = "#0F1E2A", "#2A9D8F", "#264653"
-GOLD, SAND, CLAY, SAGE, MAUVE = "#E9C46A", "#F4A261", "#E76F51", "#8AB17D", "#B5838D"
-CANVAS, MUTED = "#132433", "#9BA7A2"
-MAIN, ACCENT, GREEN = TEAL, CLAY, SAGE
-VIRIDIS = [DEEP, TEAL, SAGE, GOLD, SAND, CLAY, MAUVE, "#6D597A"]
-DIV = LinearSegmentedColormap.from_list("teal_clay", [CLAY, "#F2EAE0", TEAL])
+# ---------------------------------------------------------------------------
+# Espresso & champagne palette (warm dark brown, soft gold, cream)
+# ---------------------------------------------------------------------------
+CHAMPAGNE = "#E3CD9A"   # soft champagne gold  primary accent
+GOLD_DEEP = "#C2A15E"   # antique gold          secondary accent
+CREAM     = "#F3EBDD"   # primary text
+MUTED     = "#B7A488"   # muted text
+CLAY      = "#B5794F"   # warm clay / bronze
+RUST      = "#A6543B"   # rust red              cancellations
+SAGE      = "#94A07A"   # muted sage            median line
+ESPRESSO      = "#3A2A20"   # card surface
+ESPRESSO_DK   = "#2A1E18"   # chart surface
+ESPRESSO_DEEP = "#1B120E"   # deepest shade
+
+MAIN, ACCENT, GREEN = CHAMPAGNE, RUST, SAGE
+CAT = [CHAMPAGNE, CLAY, SAGE, CREAM, RUST, GOLD_DEEP]
+DIV = LinearSegmentedColormap.from_list("espresso_champagne", [RUST, "#7A6152", CHAMPAGNE])
 
 st.markdown(
     """
     <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+      html, body, [class*="css"], .stApp { font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; }
+
       .stApp {
-        background: radial-gradient(1200px 620px at 12% -12%, #17384A 0%, #102230 45%, #0B1721 100%);
+        background:
+          radial-gradient(1200px 700px at 15% -10%, #3E2C21 0%, rgba(62,44,33,0) 55%),
+          linear-gradient(160deg, #2E211B 0%, #241A15 60%, #1B120E 100%);
       }
       section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #13303F 0%, #0E1F2B 100%);
-        border-right: 1px solid rgba(42,157,143,0.28);
+        background: linear-gradient(180deg, #2E211B 0%, #1E1510 100%);
+        border-right: 1px solid rgba(227,205,154,.20);
       }
-      h1, h2, h3, h4 { color: #EAF1EF !important; letter-spacing: .3px; }
-      p, label, span, li { color: #C7D3CF; }
+      h1, h2, h3 {
+        font-family: 'Playfair Display', Georgia, serif !important;
+        color: #F3EBDD !important; letter-spacing: .3px;
+      }
+      h4, h5, h6 { color: #F3EBDD !important; }
+      p, label, span, li { color: #DCCCB6; }
+
       .hero {
-        padding: 26px 30px; border-radius: 18px; margin-bottom: 18px;
-        background: linear-gradient(120deg, rgba(42,157,143,.26), rgba(233,196,106,.14));
-        border: 1px solid rgba(42,157,143,.38);
+        position: relative; overflow: hidden;
+        padding: 30px 34px; border-radius: 18px; margin-bottom: 22px;
+        background: linear-gradient(120deg, #4A362A 0%, #57402F 55%, #34251C 100%);
+        border: 1px solid rgba(227,205,154,.34);
+        box-shadow: 0 18px 42px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05);
+        text-align: center;
       }
-      .hero h1 { margin: 0; font-size: 2rem; }
-      .hero p  { margin: 6px 0 0 0; color: #C7D3CF; }
+      .hero::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+        background: linear-gradient(90deg, transparent, #E3CD9A, transparent);
+      }
+      .hero h1 { margin: 0; font-size: 2.15rem; color: #F3EBDD !important; text-align: center; }
+      .hero p  { margin: 9px 0 0 0; color: #D9C08A !important; font-size: .95rem; letter-spacing: .5px; }
+
       div[data-testid="stMetric"] {
-        background: rgba(42,157,143,.12);
-        border: 1px solid rgba(42,157,143,.32);
-        border-radius: 14px; padding: 14px 16px;
+        position: relative; overflow: hidden;
+        background: linear-gradient(160deg, #3A2A20 0%, #291D17 100%);
+        border: 1px solid rgba(227,205,154,.22);
+        border-radius: 16px; padding: 14px 14px 12px;
+        box-shadow: 0 10px 26px rgba(0,0,0,.34);
       }
-      div[data-testid="stMetricValue"] { color: #EAF1EF; }
-      div[data-testid="stMetricLabel"] { color: #9BA7A2 !important; }
+      div[data-testid="stMetric"]::before {
+        content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+        background: linear-gradient(90deg, #E3CD9A, rgba(227,205,154,0));
+      }
+      div[data-testid="stMetricValue"] { color: #F3EBDD; font-weight: 700; font-size: 1.55rem !important; line-height: 1.2; }
+      div[data-testid="stMetricLabel"] {
+        color: #B7A488 !important; text-transform: uppercase;
+        letter-spacing: .7px; font-size: .66rem !important;
+      }
+
       .insight {
-        background: rgba(42,157,143,.10);
-        border-left: 4px solid #2A9D8F;
-        border-radius: 10px; padding: 12px 16px; margin-bottom: 10px;
+        background: linear-gradient(160deg, #3A2A20 0%, #291D17 100%);
+        border: 1px solid rgba(227,205,154,.18);
+        border-left: 4px solid #E3CD9A;
+        border-radius: 12px; padding: 15px 18px; margin-bottom: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,.30); color: #E4D6C2;
+        min-height: 92px; line-height: 1.5;
       }
-      .insight b { color: #E9C46A; }
-      .stTabs [data-baseweb="tab-list"] { gap: 6px; }
-      .stTabs [data-baseweb="tab"] { border-radius: 10px 10px 0 0; }
+      .insight b { color: #D9C08A; }
+      .insight .n {
+        font-family: 'Playfair Display', Georgia, serif;
+        color: #E3CD9A; font-weight: 700; margin-right: 6px;
+      }
+
+      /* Section headers create the page hierarchy */
+      .section-head { margin: 14px 0 16px 0; }
+      .section-head .t {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.3rem; color: #F3EBDD; letter-spacing: .3px; line-height: 1.2;
+      }
+      .section-head .s { color: #B7A488; font-size: .82rem; margin-top: 3px; }
+      .section-head .r {
+        height: 2px; width: 62px; margin-top: 9px;
+        background: linear-gradient(90deg, #E3CD9A, rgba(227,205,154,0));
+      }
+
+      /* Group wrapper so each analytic block reads as one unit */
+      .group-cap {
+        display: flex; align-items: center; gap: 10px;
+        margin: 4px 0 6px 2px;
+      }
+      .group-cap .lbl {
+        font-size: .7rem; letter-spacing: 1.6px; text-transform: uppercase;
+        color: #D9C08A; font-weight: 600;
+      }
+      .group-cap .ln { flex: 1; height: 1px; background: rgba(227,205,154,.20); }
+
+      .stTabs [data-baseweb="tab-list"] { gap: 8px; border-bottom: 1px solid rgba(227,205,154,.20); }
+      .stTabs [data-baseweb="tab"] {
+        border-radius: 10px 10px 0 0; color: #B7A488; padding: 8px 16px;
+      }
+      .stTabs [aria-selected="true"] { color: #F3EBDD !important; }
+      hr { border-color: rgba(227,205,154,.20) !important; }
+
+      .foot {
+        margin-top: 26px; padding-top: 16px;
+        border-top: 1px solid rgba(227,205,154,.16);
+        color: #B7A488; font-size: .78rem; letter-spacing: .3px;
+        text-align: center;
+      }
+
+      /* ---- Navbar (pill-style) ---- */
+      div[data-baseweb="radiogroup"] {
+        display: flex !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        background: rgba(58,42,32,.55);
+        border: 1px solid rgba(227,205,154,.18);
+        border-radius: 14px;
+        padding: 8px;
+        margin: 6px 0 22px 0;
+      }
+      /* hide the native radio circle so only the pill shows */
+      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] [role="radio"] span {
+        display: none !important;
+      }
+      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] [role="radio"]::before,
+      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] [role="radio"]::after {
+        display: none !important;
+      }
+      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] {
+        background: transparent !important;
+        border-radius: 10px !important;
+        padding: 0 !important;
+      }
+      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] > div {
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        border-radius: 10px !important;
+        padding: 9px 20px !important;
+        transition: all .18s ease;
+      }
+      div[data-baseweb="radiogroup"] div[data-baseweb="radio"][aria-checked="true"] > div {
+        background: rgba(227,205,154,.16) !important;
+        border-color: rgba(227,205,154,.45) !important;
+      }
+      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] label {
+        color: #DCCCB6 !important;
+        font-size: .86rem !important;
+        font-weight: 500 !important;
+        margin-left: 0 !important;
+      }
+      div[data-baseweb="radiogroup"] div[data-baseweb="radio"][aria-checked="true"] label {
+        color: #F3EBDD !important;
+        font-weight: 600 !important;
+      }
+
+      /* ---- Responsive: scale down on narrow screens ---- */
+      @media (max-width: 768px) {
+        .hero { padding: 20px 16px; }
+        .hero h1 { font-size: 1.5rem !important; }
+        div[data-testid="stMetricValue"] { font-size: 1.2rem !important; }
+        div[data-testid="stMetric"] { padding: 10px 12px; }
+        div[data-testid="stMetricLabel"] { font-size: .6rem !important; }
+        .section-head .t { font-size: 1.1rem; }
+      }
+      @media (max-width: 1200px) {
+        div[data-testid="stMetricValue"] { font-size: 1.3rem !important; }
+      }
+
+      /* ---- Sidebar ---- */
+      .side-brand {
+        padding: 16px 18px; border-radius: 14px; margin: 2px 0 18px 0;
+        background: linear-gradient(120deg, #4A362A 0%, #34251C 100%);
+        border: 1px solid rgba(227,205,154,.30);
+        box-shadow: 0 10px 24px rgba(0,0,0,.30);
+      }
+      .side-brand-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.18rem; color: #F3EBDD; letter-spacing: .4px; line-height: 1.2;
+      }
+      .side-brand-sub {
+        font-size: .68rem; color: #D9C08A; text-transform: uppercase;
+        letter-spacing: 1.4px; margin-top: 5px;
+      }
+      .side-label {
+        font-size: .68rem; font-weight: 600; text-transform: uppercase;
+        letter-spacing: 1.5px; color: #B7A488; margin: 16px 0 6px 2px;
+      }
+      .side-rule {
+        height: 1px; margin: 16px 0 4px 0;
+        background: linear-gradient(90deg, rgba(227,205,154,.32), rgba(227,205,154,0));
+      }
+      .side-stat {
+        background: linear-gradient(160deg, #3A2A20 0%, #291D17 100%);
+        border: 1px solid rgba(227,205,154,.20);
+        border-radius: 12px; padding: 14px 16px; margin-top: 6px;
+        box-shadow: 0 6px 16px rgba(0,0,0,.26);
+      }
+      .side-stat .k {
+        color: #B7A488; font-size: .66rem; text-transform: uppercase;
+        letter-spacing: 1.1px; font-weight: 600;
+      }
+      .side-stat .v { color: #F3EBDD; font-size: 1.45rem; font-weight: 700; line-height: 1.35; }
+
+      /* ---- Sidebar filter widgets: select bar + tag chips ---- */
+      section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+        background: #291D17 !important;
+        border: 1px solid rgba(227,205,154,.26) !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+      }
+      section[data-testid="stSidebar"] div[data-baseweb="select"] > div:hover {
+        border-color: rgba(227,205,154,.45) !important;
+      }
+      section[data-testid="stSidebar"] div[data-baseweb="select"] input { color: #F3EBDD !important; }
+      section[data-testid="stSidebar"] span[data-baseweb="tag"] {
+        background: rgba(227,205,154,.14) !important;
+        border: 1px solid rgba(227,205,154,.38) !important;
+        border-radius: 8px !important;
+      }
+      section[data-testid="stSidebar"] span[data-baseweb="tag"] span { color: #F3EBDD !important; }
+      section[data-testid="stSidebar"] span[data-baseweb="tag"] svg { fill: #C9B79A !important; }
+      section[data-testid="stSidebar"] div[data-baseweb="popover"] li { color: #F3EBDD !important; }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
 sns.set_theme(style="dark", context="notebook")
-sns.set_palette([TEAL, CLAY])
+sns.set_palette(CAT)
 plt.rcParams.update({
     "figure.dpi": 110,
     "axes.titlesize": 13,
     "axes.titleweight": "bold",
     "font.size": 10,
-    "figure.facecolor": CANVAS,
-    "axes.facecolor": CANVAS,
-    "savefig.facecolor": CANVAS,
-    "axes.edgecolor": "#2E4A5C",
-    "grid.color": "#22415A",
-    "text.color": "#DDE6E3",
+    "figure.facecolor": ESPRESSO_DK,
+    "axes.facecolor": ESPRESSO_DK,
+    "savefig.facecolor": ESPRESSO_DK,
+    "axes.edgecolor": "#5A4436",
+    "grid.color": "#403026",
+    "text.color": CREAM,
     "axes.labelcolor": MUTED,
     "xtick.color": MUTED,
     "ytick.color": MUTED,
-    "axes.titlecolor": "#EAF1EF",
+    "axes.titlecolor": CHAMPAGNE,
 })
+
+
+def section(title: str, subtitle: str = "") -> None:
+    """Render a page-level section header (serif title + gold rule)."""
+    sub = f'<div class="s">{subtitle}</div>' if subtitle else ""
+    st.markdown(
+        f'<div class="section-head"><div class="t">{title}</div>{sub}<div class="r"></div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def group(label: str) -> None:
+    """Render a small uppercase divider label above a group of charts."""
+    st.markdown(
+        f'<div class="group-cap"><span class="lbl">{label}</span><span class="ln"></span></div>',
+        unsafe_allow_html=True,
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -129,30 +340,43 @@ MONTHS = ["January", "February", "March", "April", "May", "June",
 st.markdown(
     """
     <div class="hero">
-      <h1>🏨 Hotel Booking Demand — Analytics Dashboard</h1>
-      <p>Devixo Solutions · AI/ML Internship · Task 01 — Python, Data Analysis &amp; Visualization</p>
+      <h1>Hotel Booking Demand</h1>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
 # --------------------------------------------------------------------------- #
-# Sidebar filters
+# Sidebar — filters
 # --------------------------------------------------------------------------- #
-st.sidebar.header("🔎 Filters")
-
-hotels = sorted(df["hotel"].unique())
-sel_hotel = st.sidebar.multiselect("Hotel Type", hotels, default=hotels)
-
-segments = sorted(df["market_segment"].unique())
-sel_seg = st.sidebar.multiselect("Market Segment", segments, default=segments)
-
-years = sorted(df["arrival_year"].unique())
-sel_year = st.sidebar.multiselect("Arrival Year", years, default=years)
-
-months = st.sidebar.select_slider(
-    "Month Range", options=MONTHS, value=("January", "December")
+st.sidebar.markdown(
+    """
+    <div class="side-brand">
+      <div class="side-brand-title">Hotel Analytics</div>
+      <div class="side-brand-sub">Booking demand · Task 01</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
+
+st.sidebar.markdown('<div class="side-label">Property</div>', unsafe_allow_html=True)
+hotels = sorted(df["hotel"].unique())
+sel_hotel = st.sidebar.multiselect("Property", hotels, default=hotels,
+                                   label_visibility="collapsed", placeholder="All properties")
+
+st.sidebar.markdown('<div class="side-label">Market segment</div>', unsafe_allow_html=True)
+segments = sorted(df["market_segment"].unique())
+sel_seg = st.sidebar.multiselect("Market segment", segments, default=segments,
+                                 label_visibility="collapsed", placeholder="All segments")
+
+st.sidebar.markdown('<div class="side-label">Arrival year</div>', unsafe_allow_html=True)
+years = sorted(df["arrival_year"].unique())
+sel_year = st.sidebar.multiselect("Arrival year", years, default=years,
+                                  label_visibility="collapsed", placeholder="All years")
+
+st.sidebar.markdown('<div class="side-label">Month range</div>', unsafe_allow_html=True)
+months = st.sidebar.select_slider("Month range", options=MONTHS,
+                                  value=("January", "December"), label_visibility="collapsed")
 
 flt = df[
     df["hotel"].isin(sel_hotel)
@@ -165,49 +389,63 @@ if flt.empty:
     st.warning("No records match the current filters. Please widen your selection.")
     st.stop()
 
-st.sidebar.markdown("---")
-st.sidebar.caption(f"Showing **{len(flt):,}** of **{len(df):,}** bookings")
-st.sidebar.caption(f"Dataset: {df.shape[1]} columns")
+st.sidebar.markdown('<div class="side-rule"></div>', unsafe_allow_html=True)
+st.sidebar.markdown(
+    f"""
+    <div class="side-stat">
+      <div class="k">Bookings in view</div>
+      <div class="v">{len(flt):,}</div>
+      <div class="k" style="margin-top:8px;">of {len(df):,} total · {df.shape[1]} columns</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # --------------------------------------------------------------------------- #
 # KPIs
 # --------------------------------------------------------------------------- #
+section("Key Performance Indicators", "Live figures for the current filter selection")
 c1, c2, c3, c4, c5 = st.columns(5)
 c1.metric("Total Bookings", f"{len(flt):,}")
-c2.metric("Cancellation Rate", f"{flt['is_cancelled'].mean() * 100:.1f}%")
+c2.metric("Cancellation %", f"{flt['is_cancelled'].mean() * 100:.1f}%")
 c3.metric("Avg Daily Rate", f"€{flt['average_daily_rate'].mean():.1f}")
-c4.metric("Median Lead Time", f"{flt['lead_time'].median():.0f} d")
+c4.metric("Median Lead", f"{flt['lead_time'].median():.0f} d")
 c5.metric("Avg Stay", f"{flt['total_nights'].mean():.1f} nights")
 
 st.markdown("")
 
-tabs = st.tabs(["📊 Overview", "📈 Distributions", "🔗 Relationships", "💡 Insights"])
+NAV_ITEMS = ["Overview", "Distributions", "Relationships", "Insights"]
+nav = st.radio("navigation", NAV_ITEMS, horizontal=True, label_visibility="collapsed")
 
 # --------------------------------------------------------------------------- #
-# Tab 1 - Overview
+# Nav: Overview
 # --------------------------------------------------------------------------- #
-with tabs[0]:
+if nav == "Overview":
+    section("Composition", "How bookings split across property type and booking channel")
     left, right = st.columns(2)
 
     with left:
-        st.subheader("Bookings by Hotel Type")
+        group("Bookings by Hotel Type")
         counts = flt["hotel"].value_counts()
         fig, ax = plt.subplots(figsize=(6, 4))
-        bars = ax.bar(counts.index, counts.values, color=[MAIN, ACCENT])
+        bars = ax.bar(counts.index, counts.values, color=[CHAMPAGNE, CLAY])
         ax.bar_label(bars, fmt="{:,.0f}", padding=3)
         ax.set_xlabel("Hotel Type"); ax.set_ylabel("Bookings")
         st.pyplot(fig, use_container_width=True)
 
     with right:
-        st.subheader("Share of Bookings by Market Segment")
+        group("Share of Bookings by Market Segment")
         seg = flt["market_segment"].value_counts()
         fig, ax = plt.subplots(figsize=(6, 4))
-        ax.pie(seg.values, labels=seg.index, autopct="%1.1f%%", startangle=90,
-               colors=VIRIDIS[: len(seg)], textprops={"color": "#DDE6E3", "fontsize": 9},
-               wedgeprops={"edgecolor": "#0B1721", "linewidth": 1.2})
+        wedges, _ = ax.pie(seg.values, startangle=90,
+                           colors=CAT[: len(seg)],
+                           wedgeprops={"width": 0.52, "edgecolor": "#2A1E18", "linewidth": 1.5})
+        ax.legend(wedges, [f"{n}  ({s/seg.values.sum()*100:.1f}%)" for n, s in seg.items()],
+                  loc="center left", bbox_to_anchor=(1.0, 0.5),
+                  labelcolor="#F3EBDD", frameon=False, fontsize=8)
         st.pyplot(fig, use_container_width=True)
 
-    st.subheader("Monthly Bookings & Average Daily Rate")
+    section("Seasonality", "Monthly booking volume against average daily rate")
     by_month = (flt.groupby("arrival_month")
                    .agg(bookings=("is_cancelled", "size"),
                         adr=("average_daily_rate", "mean"))
@@ -216,25 +454,26 @@ with tabs[0]:
     ax1.bar([m[:3] for m in by_month.index], by_month["bookings"], color=MAIN, alpha=0.8)
     ax1.set_ylabel("Bookings", color=MAIN)
     ax2 = ax1.twinx()
-    ax2.plot([m[:3] for m in by_month.index], by_month["adr"], color=ACCENT, marker="o", lw=2.4)
-    ax2.set_ylabel("Avg Daily Rate (EUR)", color=ACCENT)
+    ax2.plot([m[:3] for m in by_month.index], by_month["adr"], color=CHAMPAGNE, marker="o", lw=2.4)
+    ax2.set_ylabel("Avg Daily Rate (EUR)", color=CHAMPAGNE)
     ax1.set_xlabel("Month")
     st.pyplot(fig, use_container_width=True)
 
-    with st.expander("📋 Summary Statistics"):
+    with st.expander("Summary Statistics"):
         st.dataframe(flt.describe().T.round(2), use_container_width=True)
 
 # --------------------------------------------------------------------------- #
-# Tab 2 - Distributions
+# Nav: Distributions
 # --------------------------------------------------------------------------- #
-with tabs[1]:
+elif nav == "Distributions":
+    section("Numerical Distributions", "Spread and shape of the two key numeric variables")
     left, right = st.columns(2)
 
     with left:
         st.subheader("Average Daily Rate Distribution")
         fig, ax = plt.subplots(figsize=(6, 4))
         sns.histplot(flt["average_daily_rate"], bins=45, kde=True, color=MAIN, ax=ax)
-        ax.axvline(flt["average_daily_rate"].mean(), color=ACCENT, ls="--", lw=2, label="Mean")
+        ax.axvline(flt["average_daily_rate"].mean(), color=RUST, ls="--", lw=2, label="Mean")
         ax.axvline(flt["average_daily_rate"].median(), color=GREEN, ls="--", lw=2, label="Median")
         ax.legend(); ax.set_xlabel("ADR (EUR)")
         st.pyplot(fig, use_container_width=True)
@@ -242,10 +481,11 @@ with tabs[1]:
     with right:
         st.subheader("Lead Time Distribution")
         fig, ax = plt.subplots(figsize=(6, 4))
-        sns.histplot(flt["lead_time"], bins=45, kde=True, color=ACCENT, ax=ax)
+        sns.histplot(flt["lead_time"], bins=45, kde=True, color=CLAY, ax=ax)
         ax.set_xlabel("Lead Time (days)")
         st.pyplot(fig, use_container_width=True)
 
+    section("Categorical Breakdowns", "Cancellation behaviour and pricing across categories")
     left, right = st.columns(2)
     with left:
         st.subheader("Cancellations by Customer Type")
@@ -262,16 +502,16 @@ with tabs[1]:
         fig, ax = plt.subplots(figsize=(6, 4))
         order = flt.groupby("market_segment")["average_daily_rate"].median().sort_values().index
         sns.violinplot(data=flt, x="market_segment", y="average_daily_rate", order=order,
-                       hue="market_segment", palette=VIRIDIS[: len(order)],
+                       hue="market_segment", palette=CAT[: len(order)],
                        legend=False, ax=ax)
         plt.setp(ax.get_xticklabels(), rotation=35, ha="right")
         st.pyplot(fig, use_container_width=True)
 
 # --------------------------------------------------------------------------- #
-# Tab 3 - Relationships
+# Nav: Relationships
 # --------------------------------------------------------------------------- #
-with tabs[2]:
-    st.subheader("Correlation Heatmap")
+elif nav == "Relationships":
+    section("Correlation Structure", "Linear association between the key numeric variables")
     key_cols = ["is_cancelled", "lead_time", "average_daily_rate", "total_nights",
                 "total_guests", "adults", "children", "booking_changes",
                 "special_requests", "previous_cancellations", "days_in_waiting_list",
@@ -282,6 +522,7 @@ with tabs[2]:
                 linewidths=0.5, annot_kws={"size": 8}, ax=ax)
     st.pyplot(fig, use_container_width=True)
 
+    section("Cancellation Drivers", "How lead time and deposit policy relate to cancellations")
     left, right = st.columns(2)
     with left:
         st.subheader("Lead Time vs ADR (by Cancellation)")
@@ -304,18 +545,19 @@ with tabs[2]:
         ax.set_ylabel("Cancellation Rate (%)"); ax.set_xlabel("Lead Time (days)")
         st.pyplot(fig, use_container_width=True)
 
-    st.subheader("Cancellation Rate by Deposit Type")
+    group("Cancellation Rate by Deposit Type")
     cr2 = (flt.groupby("deposit_type")["is_cancelled"].mean() * 100).sort_values()
     fig, ax = plt.subplots(figsize=(9, 3.4))
-    bars = ax.barh(cr2.index, cr2.values, color=[MAIN, SAND, ACCENT])
+    bars = ax.barh(cr2.index, cr2.values, color=[CHAMPAGNE, CLAY, RUST])
     ax.bar_label(bars, fmt="%.1f%%", padding=4)
     ax.set_xlim(0, 115); ax.set_xlabel("Cancellation Rate (%)")
     st.pyplot(fig, use_container_width=True)
 
 # --------------------------------------------------------------------------- #
-# Tab 4 - Insights
+# Nav: Insights
 # --------------------------------------------------------------------------- #
-with tabs[3]:
+elif nav == "Insights":
+    section("Key Insights", "Findings derived from the current filter selection")
     cancel = flt["is_cancelled"].mean() * 100
     top_seg = flt["market_segment"].value_counts().idxmax()
     top_seg_share = flt["market_segment"].value_counts(normalize=True).max() * 100
@@ -334,8 +576,13 @@ with tabs[3]:
         "Median stay is about 3.6 nights with ~2 guests — most bookings are short leisure trips.",
         f"Average daily rate is <b>€{flt['average_daily_rate'].mean():.1f}</b> with a median of €{flt['average_daily_rate'].median():.1f} (right-skewed pricing).",
     ]
-    for i, txt in enumerate(insights, 1):
-        st.markdown(f'<div class="insight"><b>{i}.</b> {txt}</div>', unsafe_allow_html=True)
+    icols = st.columns(2)
+    for i, txt in enumerate(insights):
+        with icols[i % 2]:
+            st.markdown(f'<div class="insight"><span class="n">{i + 1}.</span>{txt}</div>',
+                        unsafe_allow_html=True)
 
-st.markdown("---")
-st.caption("Built with Streamlit · Dataset: Hotel Booking Demand (Kaggle) · Devixo Solutions AI/ML Internship — Task 01")
+st.markdown(
+    '<div class="foot">Built with Streamlit · Dataset: Hotel Booking Demand (Kaggle)</div>',
+    unsafe_allow_html=True,
+)
