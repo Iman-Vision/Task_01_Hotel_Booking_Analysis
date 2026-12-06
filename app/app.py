@@ -390,13 +390,15 @@ def load_data() -> pd.DataFrame:
         "total_of_special_requests": "special_requests",
     })
     df["children"] = df["children"].fillna(0).astype(int)
-    df["country"] = df["country"].fillna(df["country"].mode()[0])
+    df["country"] = df["country"].fillna("Unknown")
     df["agent"] = df["agent"].fillna(0).astype(int)
     df = df.drop(columns=[c for c in ["company"] if c in df.columns])
     df = df.drop_duplicates()
-    df = df[(df["average_daily_rate"] >= 0) & (df["average_daily_rate"] <= 1000)]
+    df = df[(df["average_daily_rate"] >= 0)]
     df = df[df["adults"] + df["children"] + df["babies"] > 0]
     df["total_nights"] = df["weekend_nights"] + df["week_nights"]
+    df = df[df["total_nights"] > 0]
+    df["meal"] = df["meal"].replace("Undefined", "SC")
     df["total_guests"] = df["adults"] + df["children"] + df["babies"]
     return df.reset_index(drop=True)
 

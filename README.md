@@ -70,7 +70,7 @@ The analysis answers three business questions:
 | Stage | Rows | Columns |
 |-------|------|---------|
 | Raw dataset | 119,390 | 32 |
-| After cleaning | 87,202 | 33 |
+| After cleaning | 86,631 | 34 |
 
 Each row is **one booking**, recording the booking channel, guest composition, length of stay,
 average daily rate, special requests, deposit type and the final reservation status
@@ -160,16 +160,21 @@ The notebook is organised into numbered parts that follow this workflow:
 | Issue found | Action taken |
 |-------------|--------------|
 | Missing `children` (4 values) | Filled with `0`, cast to integer |
-| Missing `country` (488 values) | Filled with the **mode** |
+| Missing `country` (488 values) | Filled with `"Unknown"` |
 | Missing `agent` (16,340 values) | Filled with `0` (means "no agent") |
 | Missing `company` (112,593 values, 94.3%) | **Dropped** the column |
 | `reservation_status_date` as text | Converted to **datetime** |
 | Inconsistent / unclear names | **11 columns renamed** to clear snake_case names (e.g. `is_canceled → is_cancelled`, `adr → average_daily_rate`, `stays_in_week_nights → week_nights`) |
-| Exact duplicate rows | Removed **32,020** duplicates |
-| Invalid values | Removed 1 **negative ADR**, 1 **extreme ADR (5400)** and 166 **zero-guest** bookings |
-| No length/party field | Engineered **`total_nights`** = weekend + week nights, and **`total_guests`** = adults + children + babies |
+| Exact duplicate rows | Removed **32,001** duplicates |
+| Invalid values | Removed 1 **negative ADR**, 166 **zero-guest** and **zero-night** bookings |
+| `meal` = "Undefined" | Replaced with `"SC"` (both mean no meal package) |
+| No length/party/date field | Engineered **`total_nights`**, **`total_guests`**, and **`arrival_date`** |
 
-**Result:** 119,390 → **87,202 rows**, 32 → **33 columns**, zero missing values in the analytical columns.
+**Result:** 119,390 → **86,631 rows**, 32 → **34 columns**, zero missing values.
+
+> **Outliers kept on purpose** — the 5,400 ADR and large-party bookings are genuine (if unusual)
+> records and are not logically impossible, so they stay. Only the price-distribution chart clips
+> the top end for readability.
 
 ---
 
@@ -179,20 +184,20 @@ The notebook is organised into numbered parts that follow this workflow:
 
 | Metric | Mean | Median | Std |
 |--------|-----:|-------:|----:|
-| Average Daily Rate (EUR) | 106.47 | 98.25 | 51.87 |
-| Lead time (days) | 79.99 | 49.00 | 86.06 |
+| Average Daily Rate (EUR) | 107.25 | 98.00 | 52.27 |
+| Lead time (days) | 80.30 | 49.00 | 86.12 |
 | Total nights | — | — | — |
 
 ### Selected group-level results
 
 | Dimension | Result |
 |-----------|--------|
-| Cancellation rate (all bookings) | **27.53%** |
+| Cancellation rate (all bookings) | **27.69%** |
 | Cancellation — City Hotel / Resort Hotel | **30.1%** / 23.5% |
 | ADR — busiest month (August) / quietest (January) | **EUR 151.06** / EUR 70.18 |
 | Deposit type — "Non Refund" cancellation rate | **94.70%** |
 | Market segment — Online TA share | **59.11%** |
-| Top guest origin — Portugal (PRT) | **31.85%** |
+| Top guest origin — Portugal (PRT) | **31.0%** |
 | Correlation — lead time ↔ cancellation | 0.184 |
 | Correlation — total guests ↔ ADR | 0.404 |
 
@@ -214,7 +219,7 @@ The notebook is organised into numbered parts that follow this workflow:
 4. **Online Travel Agents generate ~59% of bookings** — a significant channel-dependency risk.
 5. **The "Non Refund" paradox** — Non Refund bookings cancel at **~95%**, far above
    No Deposit bookings (~27%), suggesting these are often high-risk OTA reservations.
-6. **City Hotels lead both demand (53,271 bookings) and cancellations (30.1%).**
+6. **City Hotels lead both demand (53,041 bookings) and cancellations (30.1%).**
 7. **Cancellations are rising over time**, from ~20.4% (2015) to ~32.0% (2017).
 8. **Longer stays do not guarantee higher value** — ADR is only weakly related to stay length.
 9. **Special requests are a loyalty signal** — guests with more requests cancel less often.
