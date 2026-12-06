@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 import seaborn as sns
 import streamlit as st
+import streamlit.components.v1 as components
 
 # --------------------------------------------------------------------------- #
 # Page configuration & theme
@@ -531,8 +532,8 @@ with tab_overview:
                    .reindex(MONTHS).dropna())
     fig, ax1 = plt.subplots(figsize=(11, 4.2))
     bars = ax1.bar([m[:3] for m in by_month.index], by_month["bookings"],
-                   color=GOLD_DEEP, alpha=0.85, edgecolor="#5A4436", linewidth=0.6)
-    ax1.set_ylabel("Bookings", color=GOLD_DEEP)
+                   color=MAIN, alpha=0.8, edgecolor="#5A4436", linewidth=0.6)
+    ax1.set_ylabel("Bookings", color=MAIN)
     ax2 = ax1.twinx()
     ax2.plot([m[:3] for m in by_month.index], by_month["adr"], color=CLAY, marker="o", lw=2.6,
              markerfacecolor=CLAY, markeredgecolor="#F3EBDD", markeredgewidth=0.8)
@@ -667,3 +668,37 @@ st.markdown(
     '<div class="foot">Built with Streamlit · Dataset: Hotel Booking Demand (Kaggle)</div>',
     unsafe_allow_html=True,
 )
+
+# --------------------------------------------------------------------------- #
+# Force multiselect chip text to dark (JS beats Streamlit's inline styles)
+# --------------------------------------------------------------------------- #
+components.html(
+    """
+    <script>
+    (function() {
+      function fixTags() {
+        const tags = document.querySelectorAll('section[data-testid="stSidebar"] [data-baseweb="tag"]');
+        tags.forEach(function(t) {
+          t.style.backgroundColor = '#E3CD9A';
+          t.style.border = '1px solid #C2A15E';
+          // every child gets dark text
+          t.querySelectorAll('*').forEach(function(el) {
+            el.style.color = '#1B120E';
+            el.style.backgroundColor = 'transparent';
+          });
+          t.querySelectorAll('svg').forEach(function(s) {
+            s.style.fill = '#1B120E';
+            s.style.color = '#1B120E';
+          });
+        });
+      }
+      // run immediately + on every DOM change
+      fixTags();
+      const observer = new MutationObserver(fixTags);
+      observer.observe(document.body, { childList: true, subtree: true });
+    })();
+    </script>
+    """,
+    height=0,
+)
+
