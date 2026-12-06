@@ -248,16 +248,30 @@ st.markdown(
         border-color: rgba(227,205,154,.45) !important;
       }
       section[data-testid="stSidebar"] div[data-baseweb="select"] input { color: #F3EBDD !important; }
-      section[data-testid="stSidebar"] span[data-baseweb="tag"] {
-        background: #3A2A20 !important;
+      /* ---- Sidebar multiselect tags / chips ---- */
+      section[data-testid="stSidebar"] [data-baseweb="tag"],
+      section[data-testid="stSidebar"] .stMultiSelect [role="listitem"] {
+        background-color: #3A2A20 !important;
+        background-image: none !important;
         border: 1px solid rgba(227,205,154,.45) !important;
         border-radius: 8px !important;
       }
-      section[data-testid="stSidebar"] span[data-baseweb="tag"] span,
-      section[data-testid="stSidebar"] span[data-baseweb="tag"] button {
+      section[data-testid="stSidebar"] [data-baseweb="tag"] > span,
+      section[data-testid="stSidebar"] [data-baseweb="tag"] > div,
+      section[data-testid="stSidebar"] [data-baseweb="tag"] span,
+      section[data-testid="stSidebar"] [data-baseweb="tag"] div,
+      section[data-testid="stSidebar"] [data-baseweb="tag"] label,
+      section[data-testid="stSidebar"] [data-baseweb="tag"] button {
         color: #F3EBDD !important;
+        background-color: transparent !important;
       }
-      section[data-testid="stSidebar"] span[data-baseweb="tag"] svg { fill: #E3CD9A !important; }
+      section[data-testid="stSidebar"] [data-baseweb="tag"] svg {
+        fill: #E3CD9A !important;
+        color: #E3CD9A !important;
+      }
+      section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover svg {
+        fill: #F3EBDD !important;
+      }
       section[data-testid="stSidebar"] div[data-baseweb="popover"] li { color: #F3EBDD !important; }
 
       /* ---- Sidebar slider (month range) ---- */
