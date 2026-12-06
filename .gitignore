@@ -21,3 +21,7 @@ desktop.ini
 
 # Assignment brief (not part of the deliverable)
 AIML 1.pdf
+
+# Final submission report — keep local only, do not push
+report/Task_01_Report_FINAL.*
+report_brief.md
