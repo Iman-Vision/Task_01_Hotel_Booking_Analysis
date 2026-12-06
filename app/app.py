@@ -545,8 +545,9 @@ if nav == "Overview":
     ax1.bar([m[:3] for m in by_month.index], by_month["bookings"], color=MAIN, alpha=0.8)
     ax1.set_ylabel("Bookings", color=MAIN)
     ax2 = ax1.twinx()
-    ax2.plot([m[:3] for m in by_month.index], by_month["adr"], color=CHAMPAGNE, marker="o", lw=2.4)
-    ax2.set_ylabel("Avg Daily Rate (EUR)", color=CHAMPAGNE)
+    ax2.plot([m[:3] for m in by_month.index], by_month["adr"], color=CLAY, marker="o", lw=2.6,
+             markerfacecolor=CLAY, markeredgecolor="#F3EBDD", markeredgewidth=0.8)
+    ax2.set_ylabel("Avg Daily Rate (EUR)", color=CLAY)
     ax1.set_xlabel("Month")
     st.pyplot(fig, use_container_width=True)
 
