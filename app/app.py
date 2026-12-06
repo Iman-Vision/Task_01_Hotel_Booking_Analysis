@@ -419,18 +419,15 @@ st.sidebar.markdown(
 
 st.sidebar.markdown('<div class="side-label">Property</div>', unsafe_allow_html=True)
 hotels = sorted(df["hotel"].unique())
-sel_hotel = st.sidebar.multiselect("Property", hotels, default=hotels,
-                                   label_visibility="collapsed", placeholder="All properties")
+sel_hotel = [h for h in hotels if st.sidebar.checkbox(h, value=True, key=f"hotel_{h}")]
 
 st.sidebar.markdown('<div class="side-label">Market segment</div>', unsafe_allow_html=True)
 segments = sorted(df["market_segment"].unique())
-sel_seg = st.sidebar.multiselect("Market segment", segments, default=segments,
-                                 label_visibility="collapsed", placeholder="All segments")
+sel_seg = [s for s in segments if st.sidebar.checkbox(s, value=True, key=f"seg_{s}")]
 
 st.sidebar.markdown('<div class="side-label">Arrival year</div>', unsafe_allow_html=True)
 years = sorted(df["arrival_year"].unique())
-sel_year = st.sidebar.multiselect("Arrival year", years, default=years,
-                                  label_visibility="collapsed", placeholder="All years")
+sel_year = [y for y in years if st.sidebar.checkbox(str(y), value=True, key=f"year_{y}")]
 
 st.sidebar.markdown('<div class="side-label">Month range</div>', unsafe_allow_html=True)
 months = st.sidebar.select_slider("Month range", options=MONTHS,
