@@ -249,12 +249,15 @@ st.markdown(
       }
       section[data-testid="stSidebar"] div[data-baseweb="select"] input { color: #F3EBDD !important; }
       section[data-testid="stSidebar"] span[data-baseweb="tag"] {
-        background: rgba(227,205,154,.14) !important;
-        border: 1px solid rgba(227,205,154,.38) !important;
+        background: #3A2A20 !important;
+        border: 1px solid rgba(227,205,154,.45) !important;
         border-radius: 8px !important;
       }
-      section[data-testid="stSidebar"] span[data-baseweb="tag"] span { color: #F3EBDD !important; }
-      section[data-testid="stSidebar"] span[data-baseweb="tag"] svg { fill: #C9B79A !important; }
+      section[data-testid="stSidebar"] span[data-baseweb="tag"] span,
+      section[data-testid="stSidebar"] span[data-baseweb="tag"] button {
+        color: #F3EBDD !important;
+      }
+      section[data-testid="stSidebar"] span[data-baseweb="tag"] svg { fill: #E3CD9A !important; }
       section[data-testid="stSidebar"] div[data-baseweb="popover"] li { color: #F3EBDD !important; }
 
       /* ---- Sidebar slider (month range) ---- */
