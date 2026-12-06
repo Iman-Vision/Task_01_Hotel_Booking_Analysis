@@ -542,8 +542,9 @@ if nav == "Overview":
                         adr=("average_daily_rate", "mean"))
                    .reindex(MONTHS).dropna())
     fig, ax1 = plt.subplots(figsize=(11, 4.2))
-    ax1.bar([m[:3] for m in by_month.index], by_month["bookings"], color=MAIN, alpha=0.8)
-    ax1.set_ylabel("Bookings", color=MAIN)
+    bars = ax1.bar([m[:3] for m in by_month.index], by_month["bookings"],
+                   color=GOLD_DEEP, alpha=0.85, edgecolor="#5A4436", linewidth=0.6)
+    ax1.set_ylabel("Bookings", color=GOLD_DEEP)
     ax2 = ax1.twinx()
     ax2.plot([m[:3] for m in by_month.index], by_month["adr"], color=CLAY, marker="o", lw=2.6,
              markerfacecolor=CLAY, markeredgecolor="#F3EBDD", markeredgewidth=0.8)
