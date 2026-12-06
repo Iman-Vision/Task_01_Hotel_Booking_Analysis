@@ -129,11 +129,32 @@ st.markdown(
         color: #D9C08A; font-weight: 600;
       }
 
-      .stTabs [data-baseweb="tab-list"] { gap: 8px; border-bottom: 1px solid rgba(227,205,154,.20); }
-      .stTabs [data-baseweb="tab"] {
-        border-radius: 10px 10px 0 0; color: #B7A488; padding: 8px 16px;
+      /* ---- Tabs navigation ---- */
+      .stTabs [data-baseweb="tab-list"] {
+        gap: 6px;
+        background: rgba(58,42,32,.55);
+        border: 1px solid rgba(227,205,154,.18);
+        border-radius: 14px;
+        padding: 6px;
+        margin: 4px 0 22px 0;
       }
-      .stTabs [aria-selected="true"] { color: #F3EBDD !important; }
+      .stTabs [data-baseweb="tab"] {
+        border-radius: 10px;
+        color: #B7A488;
+        padding: 9px 20px;
+        font-weight: 500;
+        font-size: .86rem;
+        transition: all .18s ease;
+        height: auto;
+      }
+      .stTabs [data-baseweb="tab"]:hover { color: #DCCCB6; }
+      .stTabs [aria-selected="true"] {
+        color: #F3EBDD !important;
+        font-weight: 600 !important;
+        background: rgba(227,205,154,.16) !important;
+        border: 1px solid rgba(227,205,154,.45) !important;
+      }
+      .stTabs [data-baseweb="tab-highlight"] { display: none !important; }
       hr { border-color: rgba(227,205,154,.20) !important; }
 
       .foot {
@@ -141,52 +162,6 @@ st.markdown(
         border-top: 1px solid rgba(227,205,154,.16);
         color: #B7A488; font-size: .78rem; letter-spacing: .3px;
         text-align: center;
-      }
-
-      /* ---- Navbar (pill-style) ---- */
-      div[data-baseweb="radiogroup"] {
-        display: flex !important;
-        justify-content: center !important;
-        gap: 8px !important;
-        background: rgba(58,42,32,.55);
-        border: 1px solid rgba(227,205,154,.18);
-        border-radius: 14px;
-        padding: 8px;
-        margin: 6px 0 22px 0;
-      }
-      /* hide the native radio circle so only the pill shows */
-      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] [role="radio"] span {
-        display: none !important;
-      }
-      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] [role="radio"]::before,
-      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] [role="radio"]::after {
-        display: none !important;
-      }
-      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] {
-        background: transparent !important;
-        border-radius: 10px !important;
-        padding: 0 !important;
-      }
-      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] > div {
-        background: transparent !important;
-        border: 1px solid transparent !important;
-        border-radius: 10px !important;
-        padding: 9px 20px !important;
-        transition: all .18s ease;
-      }
-      div[data-baseweb="radiogroup"] div[data-baseweb="radio"][aria-checked="true"] > div {
-        background: rgba(227,205,154,.16) !important;
-        border-color: rgba(227,205,154,.45) !important;
-      }
-      div[data-baseweb="radiogroup"] div[data-baseweb="radio"] label {
-        color: #DCCCB6 !important;
-        font-size: .86rem !important;
-        font-weight: 500 !important;
-        margin-left: 0 !important;
-      }
-      div[data-baseweb="radiogroup"] div[data-baseweb="radio"][aria-checked="true"] label {
-        color: #F3EBDD !important;
-        font-weight: 600 !important;
       }
 
       /* ---- Responsive: scale down on narrow screens ---- */
@@ -517,13 +492,14 @@ c5.metric("Avg Stay", f"{flt['total_nights'].mean():.1f} nights")
 
 st.markdown("")
 
-NAV_ITEMS = ["Overview", "Distributions", "Relationships", "Insights"]
-nav = st.radio("navigation", NAV_ITEMS, horizontal=True, label_visibility="collapsed")
+tab_overview, tab_distributions, tab_relationships, tab_insights = st.tabs(
+    ["Overview", "Distributions", "Relationships", "Insights"]
+)
 
 # --------------------------------------------------------------------------- #
-# Nav: Overview
+# Tab: Overview
 # --------------------------------------------------------------------------- #
-if nav == "Overview":
+with tab_overview:
     section("Composition", "How bookings split across property type and booking channel")
     left, right = st.columns(2)
 
@@ -568,9 +544,9 @@ if nav == "Overview":
         st.dataframe(flt.describe().T.round(2), use_container_width=True)
 
 # --------------------------------------------------------------------------- #
-# Nav: Distributions
+# Tab: Distributions
 # --------------------------------------------------------------------------- #
-elif nav == "Distributions":
+with tab_distributions:
     section("Numerical Distributions", "Spread and shape of the two key numeric variables")
     left, right = st.columns(2)
 
@@ -613,9 +589,9 @@ elif nav == "Distributions":
         st.pyplot(fig, use_container_width=True)
 
 # --------------------------------------------------------------------------- #
-# Nav: Relationships
+# Tab: Relationships
 # --------------------------------------------------------------------------- #
-elif nav == "Relationships":
+with tab_relationships:
     section("Correlation Structure", "Linear association between the key numeric variables")
     key_cols = ["is_cancelled", "lead_time", "average_daily_rate", "total_nights",
                 "total_guests", "adults", "children", "booking_changes",
@@ -659,9 +635,9 @@ elif nav == "Relationships":
     st.pyplot(fig, use_container_width=True)
 
 # --------------------------------------------------------------------------- #
-# Nav: Insights
+# Tab: Insights
 # --------------------------------------------------------------------------- #
-elif nav == "Insights":
+with tab_insights:
     section("Key Insights", "Findings derived from the current filter selection")
     cancel = flt["is_cancelled"].mean() * 100
     top_seg = flt["market_segment"].value_counts().idxmax()
