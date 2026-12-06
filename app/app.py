@@ -570,7 +570,7 @@ elif nav == "Distributions":
         fig, ax = plt.subplots(figsize=(6, 4))
         order = flt.groupby("market_segment")["average_daily_rate"].median().sort_values().index
         sns.violinplot(data=flt, x="market_segment", y="average_daily_rate", order=order,
-                       hue="market_segment", palette=CAT[: len(order)],
+                       hue="market_segment", palette=sns.color_palette("YlOrBr", n_colors=len(order)),
                        legend=False, ax=ax)
         plt.setp(ax.get_xticklabels(), rotation=35, ha="right")
         st.pyplot(fig, use_container_width=True)

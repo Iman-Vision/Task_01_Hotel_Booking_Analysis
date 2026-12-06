@@ -121,8 +121,9 @@ Task_01_AI_ML/
 ├── report/
 │   └── Task_01_Report.pdf               # professional PDF report (20 sections)
 ├── app/
-│   ├── app.py                           # Streamlit dashboard (bonus)
-│   └── .streamlit/config.toml           # dashboard theme
+│   └── app.py                           # Streamlit dashboard (bonus)
+├── .streamlit/
+│   └── config.toml                      # dashboard theme (read at repo root on deploy)
 ├── requirements.txt
 ├── README.md
 └── .gitignore
