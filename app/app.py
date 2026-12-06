@@ -262,15 +262,15 @@ st.markdown(
       section[data-testid="stSidebar"] [data-baseweb="tag"] div,
       section[data-testid="stSidebar"] [data-baseweb="tag"] label,
       section[data-testid="stSidebar"] [data-baseweb="tag"] button {
-        color: #F3EBDD !important;
+        color: #1B120E !important;
         background-color: transparent !important;
       }
       section[data-testid="stSidebar"] [data-baseweb="tag"] svg {
-        fill: #E3CD9A !important;
-        color: #E3CD9A !important;
+        fill: #1B120E !important;
+        color: #1B120E !important;
       }
       section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover svg {
-        fill: #F3EBDD !important;
+        fill: #1B120E !important;
       }
       section[data-testid="stSidebar"] div[data-baseweb="popover"] li { color: #F3EBDD !important; }
 
