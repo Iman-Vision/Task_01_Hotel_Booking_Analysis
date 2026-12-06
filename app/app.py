@@ -225,39 +225,18 @@ st.markdown(
       }
       section[data-testid="stSidebar"] div[data-baseweb="select"] input { color: #F3EBDD !important; }
 
-      /* ---- Sidebar multiselect chips: champagne bg, dark text ---- */
+      /* ---- Sidebar multiselect chips: dark bg so light text is readable ---- */
       section[data-testid="stSidebar"] [data-baseweb="tag"],
       section[data-testid="stSidebar"] .stMultiSelect [role="listitem"] {
-        background-color: #E3CD9A !important;
+        background-color: #3A2A20 !important;
         background-image: none !important;
-        background: #E3CD9A !important;
-        border: 1px solid #C2A15E !important;
+        background: #3A2A20 !important;
+        border: 1px solid rgba(227,205,154,.45) !important;
         border-radius: 8px !important;
       }
-      /* Force EVERY element inside the tag to use dark text */
-      section[data-testid="stSidebar"] [data-baseweb="tag"] *,
-      section[data-testid="stSidebar"] [data-baseweb="tag"] span,
-      section[data-testid="stSidebar"] [data-baseweb="tag"] div,
-      section[data-testid="stSidebar"] [data-baseweb="tag"] label,
-      section[data-testid="stSidebar"] [data-baseweb="tag"] button,
-      section[data-testid="stSidebar"] .stMultiSelect [role="listitem"] * {
-        color: #1B120E !important;
-        background-color: transparent !important;
-      }
-      section[data-testid="stSidebar"] [data-baseweb="tag"] svg,
-      section[data-testid="stSidebar"] [data-baseweb="tag"] svg * {
-        fill: #1B120E !important;
-        color: #1B120E !important;
-        stroke: #1B120E !important;
-      }
-      section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover,
-      section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover * {
-        color: #B5794F !important;
-      }
-      section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover svg,
-      section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover svg * {
-        fill: #B5794F !important;
-        stroke: #B5794F !important;
+      section[data-testid="stSidebar"] [data-baseweb="tag"] svg {
+        fill: #E3CD9A !important;
+        color: #E3CD9A !important;
       }
       /* Dropdown options */
       section[data-testid="stSidebar"] div[data-baseweb="popover"] li { color: #F3EBDD !important; }
@@ -667,38 +646,5 @@ with tab_insights:
 st.markdown(
     '<div class="foot">Built with Streamlit · Dataset: Hotel Booking Demand (Kaggle)</div>',
     unsafe_allow_html=True,
-)
-
-# --------------------------------------------------------------------------- #
-# Force multiselect chip text to dark (JS beats Streamlit's inline styles)
-# --------------------------------------------------------------------------- #
-components.html(
-    """
-    <script>
-    (function() {
-      function fixTags() {
-        const tags = document.querySelectorAll('section[data-testid="stSidebar"] [data-baseweb="tag"]');
-        tags.forEach(function(t) {
-          t.style.backgroundColor = '#E3CD9A';
-          t.style.border = '1px solid #C2A15E';
-          // every child gets dark text
-          t.querySelectorAll('*').forEach(function(el) {
-            el.style.color = '#1B120E';
-            el.style.backgroundColor = 'transparent';
-          });
-          t.querySelectorAll('svg').forEach(function(s) {
-            s.style.fill = '#1B120E';
-            s.style.color = '#1B120E';
-          });
-        });
-      }
-      // run immediately + on every DOM change
-      fixTags();
-      const observer = new MutationObserver(fixTags);
-      observer.observe(document.body, { childList: true, subtree: true });
-    })();
-    </script>
-    """,
-    height=0,
 )
 
