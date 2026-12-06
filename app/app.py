@@ -61,6 +61,10 @@ st.markdown(
       h4, h5, h6 { color: #F3EBDD !important; }
       p, label, span, li { color: #DCCCB6; }
 
+      /* Remove Streamlit's anchor-link icon from every heading */
+      h1 > a, h2 > a, h3 > a, h4 > a, h5 > a, h6 > a,
+      [data-testid="stHeading"] a { display: none !important; }
+
       .hero {
         position: relative; overflow: hidden;
         padding: 30px 34px; border-radius: 18px; margin-bottom: 22px;
@@ -538,7 +542,7 @@ elif nav == "Distributions":
     left, right = st.columns(2)
 
     with left:
-        st.subheader("Average Daily Rate Distribution")
+        st.subheader("Average Daily Rate Distribution", anchor=False)
         fig, ax = plt.subplots(figsize=(6, 4))
         sns.histplot(flt["average_daily_rate"], bins=45, kde=True, color=MAIN, ax=ax)
         ax.axvline(flt["average_daily_rate"].mean(), color=RUST, ls="--", lw=2, label="Mean")
@@ -547,7 +551,7 @@ elif nav == "Distributions":
         st.pyplot(fig, use_container_width=True)
 
     with right:
-        st.subheader("Lead Time Distribution")
+        st.subheader("Lead Time Distribution", anchor=False)
         fig, ax = plt.subplots(figsize=(6, 4))
         sns.histplot(flt["lead_time"], bins=45, kde=True, color=CLAY, ax=ax)
         ax.set_xlabel("Lead Time (days)")
@@ -556,7 +560,7 @@ elif nav == "Distributions":
     section("Categorical Breakdowns", "Cancellation behaviour and pricing across categories")
     left, right = st.columns(2)
     with left:
-        st.subheader("Cancellations by Customer Type")
+        st.subheader("Cancellations by Customer Type", anchor=False)
         fig, ax = plt.subplots(figsize=(6, 4))
         order = flt["customer_type"].value_counts().index
         sns.countplot(data=flt, x="customer_type", order=order, hue="is_cancelled",
@@ -566,7 +570,7 @@ elif nav == "Distributions":
         st.pyplot(fig, use_container_width=True)
 
     with right:
-        st.subheader("ADR by Market Segment")
+        st.subheader("ADR by Market Segment", anchor=False)
         fig, ax = plt.subplots(figsize=(6, 4))
         order = flt.groupby("market_segment")["average_daily_rate"].median().sort_values().index
         sns.violinplot(data=flt, x="market_segment", y="average_daily_rate", order=order,
@@ -593,7 +597,7 @@ elif nav == "Relationships":
     section("Cancellation Drivers", "How lead time and deposit policy relate to cancellations")
     left, right = st.columns(2)
     with left:
-        st.subheader("Lead Time vs ADR (by Cancellation)")
+        st.subheader("Lead Time vs ADR (by Cancellation)", anchor=False)
         s = flt.sample(min(4000, len(flt)), random_state=1)
         fig, ax = plt.subplots(figsize=(6, 4.2))
         sns.scatterplot(data=s, x="lead_time", y="average_daily_rate", hue="is_cancelled",
@@ -602,7 +606,7 @@ elif nav == "Relationships":
         st.pyplot(fig, use_container_width=True)
 
     with right:
-        st.subheader("Cancellation Rate by Lead-Time Bucket")
+        st.subheader("Cancellation Rate by Lead-Time Bucket", anchor=False)
         bins = [-1, 7, 30, 90, 180, 10_000]
         labels = ["0-7", "8-30", "31-90", "91-180", "180+"]
         tmp = flt.assign(bucket=pd.cut(flt["lead_time"], bins=bins, labels=labels))
