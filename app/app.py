@@ -248,30 +248,42 @@ st.markdown(
         border-color: rgba(227,205,154,.45) !important;
       }
       section[data-testid="stSidebar"] div[data-baseweb="select"] input { color: #F3EBDD !important; }
-      /* ---- Sidebar multiselect tags / chips ---- */
+
+      /* ---- Sidebar multiselect chips: champagne bg, dark text ---- */
       section[data-testid="stSidebar"] [data-baseweb="tag"],
       section[data-testid="stSidebar"] .stMultiSelect [role="listitem"] {
-        background-color: #3A2A20 !important;
+        background-color: #E3CD9A !important;
         background-image: none !important;
-        border: 1px solid rgba(227,205,154,.45) !important;
+        background: #E3CD9A !important;
+        border: 1px solid #C2A15E !important;
         border-radius: 8px !important;
       }
-      section[data-testid="stSidebar"] [data-baseweb="tag"] > span,
-      section[data-testid="stSidebar"] [data-baseweb="tag"] > div,
+      /* Force EVERY element inside the tag to use dark text */
+      section[data-testid="stSidebar"] [data-baseweb="tag"] *,
       section[data-testid="stSidebar"] [data-baseweb="tag"] span,
       section[data-testid="stSidebar"] [data-baseweb="tag"] div,
       section[data-testid="stSidebar"] [data-baseweb="tag"] label,
-      section[data-testid="stSidebar"] [data-baseweb="tag"] button {
+      section[data-testid="stSidebar"] [data-baseweb="tag"] button,
+      section[data-testid="stSidebar"] .stMultiSelect [role="listitem"] * {
         color: #1B120E !important;
         background-color: transparent !important;
       }
-      section[data-testid="stSidebar"] [data-baseweb="tag"] svg {
+      section[data-testid="stSidebar"] [data-baseweb="tag"] svg,
+      section[data-testid="stSidebar"] [data-baseweb="tag"] svg * {
         fill: #1B120E !important;
         color: #1B120E !important;
+        stroke: #1B120E !important;
       }
-      section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover svg {
-        fill: #1B120E !important;
+      section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover,
+      section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover * {
+        color: #B5794F !important;
       }
+      section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover svg,
+      section[data-testid="stSidebar"] [data-baseweb="tag"] button:hover svg * {
+        fill: #B5794F !important;
+        stroke: #B5794F !important;
+      }
+      /* Dropdown options */
       section[data-testid="stSidebar"] div[data-baseweb="popover"] li { color: #F3EBDD !important; }
 
       /* ---- Sidebar slider (month range) ---- */
