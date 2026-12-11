@@ -1,6 +1,6 @@
 # Hotel Booking Demand — Data Analysis, Visualization & Interactive Dashboard
 
-**Devixo Solutions | AI/ML Internship Program — Task 01**
+**AI/ML Internship Program — Task 01**
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?logo=pandas&logoColor=white)
@@ -20,7 +20,7 @@ interactive **Streamlit dashboard** as a bonus.
 | Resource | URL |
 |----------|-----|
 | **GitHub Repository** | <https://github.com/Iman-Vision/Task_01_Hotel_Booking_Analysis> |
-| **Live Dashboard** | <https://task01-hotel-booking-analysis.streamlit.app> *(activates after cloud deployment)* |
+| **Live Dashboard** | <https://analysis-hotel-booking.streamlit.app> |
 | **Source Dataset** | <https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand> |
 
 ---
@@ -39,8 +39,7 @@ interactive **Streamlit dashboard** as a bonus.
 10. [Interactive Dashboard](#interactive-dashboard)
 11. [How to Run](#how-to-run)
 12. [Deployment](#deployment)
-13. [Report](#report)
-14. [Author](#author)
+13. [Author](#author)
 
 ---
 
@@ -109,17 +108,14 @@ average daily rate, special requests, deposit type and the final reservation sta
 ## Project Structure
 
 ```
-Task_01_AI_ML/
+Task_01_Hotel_Booking_Analysis/
 ├── dataset/
 │   ├── hotel_bookings.csv               # RAW dataset — never modified (evidence)
 │   └── hotel_bookings_cleaned.csv       # CLEANED dataset — notebook output
 ├── notebook/
 │   └── Task_01_Data_Analysis.ipynb      # full analysis notebook (executed, with outputs)
 ├── images/
-│   ├── visualization_01..12_*.png       # 12 exported charts
-│   └── screenshot_code/output_*.png     # code & output screenshots
-├── report/
-│   └── Task_01_Report.pdf               # professional PDF report (20 sections)
+│   └── visualization_01..12_*.png       # 12 exported charts
 ├── app/
 │   └── app.py                           # Streamlit dashboard (bonus)
 ├── .streamlit/
@@ -227,13 +223,13 @@ The notebook is organised into numbered parts that follow this workflow:
 11. **Repeat guests are rare but far more reliable** than first-time bookers.
 12. **Reducing cancellations is the biggest lever** — it directly recovers lost room revenue.
 
-> Full analysis, all 12 visualizations and every number are in the notebook and the PDF report.
+> Full analysis, all 12 visualizations and every number are in the notebook.
 
 ---
 
 ## Visualizations
 
-Twelve charts, all exported to `images/` and embedded in the report:
+Twelve charts, all exported to `images/`:
 
 | # | Chart | Type |
 |---|-------|------|
@@ -255,7 +251,7 @@ Twelve charts, all exported to `images/` and embedded in the report:
 ## Interactive Dashboard
 
 A Streamlit dashboard that lets you explore the cleaned data live. Styled with an
-espresso-and-champagne dark theme and a centered pill-style navigation bar.
+espresso-and-champagne dark theme and a tabbed navigation bar.
 
 - **Sidebar filters** — hotel type, market segment, arrival year, month range
 - **5 KPI cards** — total bookings, cancellation rate, average daily rate, median lead time,
@@ -318,18 +314,11 @@ The repository is hosted at
 
 ---
 
-## Report
-
-The professional report — 20 sections with embedded charts and screenshots — is available at
-[`report/Task_01_Report.pdf`](report/Task_01_Report.pdf).
-
----
-
 ## Author
 
 - **Name:** Iman
 - **Domain:** AI / Machine Learning
-- **Program:** Devixo Solutions AI/ML Internship
+- **Program:** AI/ML Internship
 - **Submission Date:** 2026-12-06
 
 ---
